@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>IT Help Desk Knowledge Base</title>
 
     <style>
@@ -65,6 +66,30 @@
             margin-top: 15px;
         }
 
+        .search-button {
+            padding: 14px 22px;
+            background: #243b60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .clear-button {
+            padding: 14px 22px;
+            background: #64748b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
         .categories {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -83,22 +108,31 @@
             margin-bottom: 10px;
             color: #172b4d;
         }
+
         .articles {
-    margin-top: 35px;
-}
+            margin-top: 35px;
+        }
 
-.article {
-    background: white;
-    padding: 20px;
-    margin-top: 15px;
-    border-radius: 8px;
-    border-left: 4px solid #243b60;
-}
+        .article {
+            background: white;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #243b60;
+        }
 
-.article h3 {
-    margin-bottom: 8px;
-    color: #172b4d;
-}
+        .article h3 {
+            margin-bottom: 8px;
+            color: #172b4d;
+        }
+
+        #noResults {
+            display: none;
+            margin-top: 20px;
+            color: #c0392b;
+            text-align: center;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -108,37 +142,6 @@
         }
     </style>
 </head>
-    <script>
-
-const searchInput = document.getElementById("searchInput");
-
-const articles = document.querySelectorAll(".article");
-
-searchInput.addEventListener("input", function() {
-
-    const searchText = searchInput.value.toLowerCase();
-
-    articles.forEach(function(article) {
-
-        const title = article.dataset.title.toLowerCase();
-
-        const category = article.dataset.category.toLowerCase();
-
-        if (title.includes(searchText) || category.includes(searchText)) {
-
-            article.style.display = "block";
-
-        } else {
-
-            article.style.display = "none";
-
-        }
-
-    });
-
-});
-
-    </script>
 
 <body>
 
@@ -149,78 +152,215 @@ searchInput.addEventListener("input", function() {
 
     <nav>
         <a href="#">Home</a>
-        <a href="#">Articles</a>
-        <a href="#">Categories</a>
+        <a href="#articles">Articles</a>
+        <a href="#categories">Categories</a>
     </nav>
 
     <main>
 
         <section class="search-box">
+
             <h2>How can we help you?</h2>
+
             <p>Search for technical solutions</p>
-            <input 
-    type="text" 
-    id="searchInput"
-    placeholder="Search IT solutions..."
->
-        </section>
 
-        <h2>Browse Categories</h2>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search IT solutions..."
+            >
 
-        <section class="categories">
+            <br>
 
-            <div class="category">
-                <h3>Windows</h3>
-                <p>Operating system problems and solutions.</p>
-            </div>
+            <button class="search-button" id="searchButton">
+                Search
+            </button>
 
-            <div class="category">
-                <h3>Hardware</h3>
-                <p>Computers, keyboards, monitors and more.</p>
-            </div>
-
-            <div class="category">
-                <h3>Network</h3>
-                <p>Internet and connectivity troubleshooting.</p>
-            </div>
-
-            <div class="category">
-                <h3>Software</h3>
-                <p>Applications, installation and errors.</p>
-            </div>
-
-            <div class="category">
-                <h3>Security</h3>
-                <p>Passwords, antivirus and security tips.</p>
-            </div>
+            <button class="clear-button" id="clearButton">
+                Clear
+            </button>
 
         </section>
-<section class="articles">
 
-    <h2>Latest Articles</h2>
+        <section id="categories">
 
-    <div class="article" data-title="How to fix slow computer" data-category="hardware">
-        <h3>How to Fix a Slow Computer</h3>
-        <p>Learn how to improve computer performance.</p>
-    </div>
+            <h2>Browse Categories</h2>
 
-    <div class="article" data-title="How to reset Windows password" data-category="windows">
-        <h3>How to Reset Windows Password</h3>
-        <p>Learn how to reset your Windows password.</p>
-    </div>
+            <div class="categories">
 
-    <div class="article" data-title="How to fix internet connection" data-category="network">
-        <h3>How to Fix Internet Connection</h3>
-        <p>Learn how to troubleshoot network problems.</p>
-    </div>
+                <div class="category">
+                    <h3>Windows</h3>
+                    <p>Operating system problems and solutions.</p>
+                </div>
 
-</section>
+                <div class="category">
+                    <h3>Hardware</h3>
+                    <p>Computers, keyboards, monitors and more.</p>
+                </div>
+
+                <div class="category">
+                    <h3>Network</h3>
+                    <p>Internet and connectivity troubleshooting.</p>
+                </div>
+
+                <div class="category">
+                    <h3>Software</h3>
+                    <p>Applications, installation and errors.</p>
+                </div>
+
+                <div class="category">
+                    <h3>Security</h3>
+                    <p>Passwords, antivirus and security tips.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="articles" id="articles">
+
+            <h2>Latest Articles</h2>
+
+            <div class="article"
+                data-title="How to fix slow computer"
+                data-category="hardware">
+
+                <h3>How to Fix a Slow Computer</h3>
+
+                <p>Learn how to improve computer performance.</p>
+
+            </div>
+
+            <div class="article"
+                data-title="How to reset Windows password"
+                data-category="windows">
+
+                <h3>How to Reset Windows Password</h3>
+
+                <p>Learn how to reset your Windows password.</p>
+
+            </div>
+
+            <div class="article"
+                data-title="How to fix internet connection"
+                data-category="network">
+
+                <h3>How to Fix Internet Connection</h3>
+
+                <p>Learn how to troubleshoot network problems.</p>
+
+            </div>
+
+        </section>
+
+        <p id="noResults">
+            No articles found. Try another search.
+        </p>
+
     </main>
 
     <footer>
         <p>IT Help Desk Knowledge Base | 2026</p>
     </footer>
 
+    <script>
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const searchButton =
+            document.getElementById("searchButton");
+
+        const clearButton =
+            document.getElementById("clearButton");
+
+        const articles =
+            document.querySelectorAll(".article");
+
+        const noResults =
+            document.getElementById("noResults");
+
+
+        function searchArticles() {
+
+            const searchText =
+                searchInput.value.toLowerCase().trim();
+
+            let visibleArticles = 0;
+
+            articles.forEach(function(article) {
+
+                const title =
+                    article.dataset.title.toLowerCase();
+
+                const category =
+                    article.dataset.category.toLowerCase();
+
+                if (
+                    title.includes(searchText) ||
+                    category.includes(searchText)
+                ) {
+
+                    article.style.display = "block";
+
+                    visibleArticles++;
+
+                } else {
+
+                    article.style.display = "none";
+
+                }
+
+            });
+
+            if (visibleArticles === 0) {
+
+                noResults.style.display = "block";
+
+            } else {
+
+                noResults.style.display = "none";
+
+            }
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            searchArticles
+        );
+
+        searchButton.addEventListener(
+            "click",
+            searchArticles
+        );
+
+        searchInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    searchArticles();
+
+                }
+
+            }
+        );
+
+        clearButton.addEventListener(
+            "click",
+            function() {
+
+                searchInput.value = "";
+
+                searchArticles();
+
+            }
+        );
+
+    </script>
+
 </body>
 </html>
-
